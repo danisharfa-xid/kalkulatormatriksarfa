@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Matriks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            margin: 10px auto;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 5px;
+        }
+        input {
+            width: 50px;
+            padding: 5px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Kalkulator Matriks</h1>
+    <p>Masukkan angka ke dalam matriks:</p>
+
+    <div>
+        <h3>Matriks A</h3>
+        <table>
+            <tbody id="matrixA"></tbody>
+        </table>
+    </div>
+
+    <div>
+        <h3>Matriks B</h3>
+        <table>
+            <tbody id="matrixB"></tbody>
+        </table>
+    </div>
+
+    <div>
+        <button onclick="tambah()">Tambah</button>
+        <button onclick="kurang()">Kurang</button>
+        <button onclick="kali()">Kali</button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <script>
+        const rows = 2, cols = 2;
+
+        function createMatrix(id) {
+            const tbody = document.getElementById(id);
+            for (let i = 0; i < rows; i++) {
+                let row = document.createElement("tr");
+                for (let j = 0; j < cols; j++) {
+                    let cell = document.createElement("td");
+                    let input = document.createElement("input");
+                    input.type = "number";
+                    input.value = 0;
+                    input.id = `${id}_${i}_${j}`;
+                    cell.appendChild(input);
+                    row.appendChild(cell);
+                }
+                tbody.appendChild(row);
+            }
+        }
+
+        createMatrix("matrixA");
+        createMatrix("matrixB");
+
+        function getMatrix(id) {
+            let matrix = [];
+            for (let i = 0; i < rows; i++) {
+                let row = [];
+                for (let j = 0; j < cols; j++) {
+                    row.push(parseFloat(document.getElementById(`${id}_${i}_${j}`).value) || 0);
+                }
+                matrix.push(row);
+            }
+            return matrix;
+        }
+
+        function displayResult(matrix) {
+            let html = "<h3>Hasil:</h3><table>";
+            for (let i = 0; i < rows; i++) {
+                html += "<tr>";
+                for (let j = 0; j < cols; j++) {
+                    html += `<td style='padding:10px;border:1px solid #333;'>${matrix[i][j]}</td>`;
+                }
+                html += "</tr>";
+            }
+            html += "</table>";
+            document.getElementById("result").innerHTML = html;
+        }
+
+        function tambah() {
+            let A = getMatrix("matrixA");
+            let B = getMatrix("matrixB");
+            let C = [];
+            for (let i = 0; i < rows; i++) {
+                C[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    C[i][j] = A[i][j] + B[i][j];
+                }
+            }
+            displayResult(C);
+        }
+
+        function kurang() {
+            let A = getMatrix("matrixA");
+            let B = getMatrix("matrixB");
+            let C = [];
+            for (let i = 0; i < rows; i++) {
+                C[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    C[i][j] = A[i][j] - B[i][j];
+                }
+            }
+            displayResult(C);
+        }
+
+        function kali() {
+            let A = getMatrix("matrixA");
+            let B = getMatrix("matrixB");
+            let C = [];
+            for (let i = 0; i < rows; i++) {
+                C[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    let sum = 0;
+                    for (let k = 0; k < cols; k++) {
+                        sum += A[i][k] * B[k][j];
+                    }
+                    C[i][j] = sum;
+                }
+            }
+            displayResult(C);
+        }
+    </script>
+</body>
+</html>
